@@ -3,8 +3,8 @@ from flask_sqlalchemy import SQLAlchemy
 db = SQLAlchemy()
 
 
-class Client(db.Model): # type: ignore
-    __tablename__ = 'client'
+class Client(db.Model):  # type: ignore
+    __tablename__ = "client"
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(50), nullable=False)
     surname = db.Column(db.String(50), nullable=False)
@@ -14,8 +14,8 @@ class Client(db.Model): # type: ignore
     parkings = db.relationship("ClientParking", backref="client", lazy=True)
 
 
-class Parking(db.Model): # type: ignore
-    __tablename__ = 'parking'
+class Parking(db.Model):  # type: ignore
+    __tablename__ = "parking"
     id = db.Column(db.Integer, primary_key=True)
     address = db.Column(db.String(100), nullable=False)
     opened = db.Column(db.Boolean, default=True)
@@ -25,8 +25,8 @@ class Parking(db.Model): # type: ignore
     clients = db.relationship("ClientParking", backref="parking", lazy=True)
 
 
-class ClientParking(db.Model): # type: ignore
-    __tablename__ = 'client_parking'
+class ClientParking(db.Model):  # type: ignore
+    __tablename__ = "client_parking"
     id = db.Column(db.Integer, primary_key=True)
     client_id = db.Column(db.Integer, db.ForeignKey("client.id"))
     parking_id = db.Column(db.Integer, db.ForeignKey("parking.id"))
